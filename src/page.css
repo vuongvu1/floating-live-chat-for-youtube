@@ -1,0 +1,145 @@
+/* Only active while html.yfc-floating is set (fullscreen + chat open + user floated it). */
+html.yfc-floating {
+  --yfc-tint: 15, 15, 15;
+  --yfc-fg: #f1f1f1;
+  --yfc-hover: rgba(255, 255, 255, 0.12);
+}
+html.yfc-floating.yfc-light {
+  --yfc-tint: 255, 255, 255;
+  --yfc-fg: #0f0f0f;
+  --yfc-hover: rgba(0, 0, 0, 0.08);
+}
+
+/* Collapse the side panel so the player takes the full width. YouTube gives this
+   container a transform, which would make position:fixed children relative to it. */
+html.yfc-floating ytd-watch-flexy[squeezeback] #panels-full-bleed-container {
+  transform: none !important;
+  animation: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  flex: 0 0 0 !important;
+  overflow: visible !important;
+}
+
+html.yfc-floating #panels-full-bleed-container #chat-container {
+  position: fixed !important;
+  left: calc(var(--yfc-x) + var(--yfc-inset)) !important;
+  top: calc(var(--yfc-y) + var(--yfc-header)) !important;
+  width: calc(var(--yfc-w) - 2 * var(--yfc-inset)) !important;
+  height: calc(var(--yfc-h) - var(--yfc-header) - var(--yfc-inset)) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 2147483001 !important;
+  background: transparent !important;
+}
+html.yfc-floating #panels-full-bleed-container #chat-container ytd-live-chat-frame {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 0 8px 8px !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+html.yfc-floating #chatframe {
+  background: transparent !important;
+  color-scheme: normal;
+}
+
+#yfc-frame {
+  position: fixed;
+  left: var(--yfc-x);
+  top: var(--yfc-y);
+  width: var(--yfc-w);
+  height: var(--yfc-h);
+  z-index: 2147483000;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: rgba(var(--yfc-tint), var(--yfc-bg-alpha, 1));
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  color: var(--yfc-fg);
+  font-family: Roboto, Arial, sans-serif;
+}
+#yfc-frame.yfc-glass {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+#yfc-frame .yfc-header {
+  height: var(--yfc-header);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px 0 12px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+#yfc-frame .yfc-grip {
+  flex: 1;
+  height: 4px;
+  max-width: 40px;
+  margin: 0 auto;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.35;
+  transform: translateX(20px);
+}
+#yfc-frame .yfc-btn,
+#yfc-frame .yfc-btn:focus {
+  all: unset;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  color: inherit;
+}
+#yfc-frame .yfc-btn:hover { background: var(--yfc-hover); }
+#yfc-frame .yfc-btn:focus-visible { outline: 2px solid #3ea6ff; }
+#yfc-frame .yfc-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+#yfc-frame .yfc-handle { position: absolute; z-index: 1; touch-action: none; }
+#yfc-frame .yfc-handle[data-edge='n'] { top: -3px; left: 12px; right: 12px; height: 6px; cursor: ns-resize; }
+#yfc-frame .yfc-handle[data-edge='s'] { bottom: -3px; left: 12px; right: 12px; height: 9px; cursor: ns-resize; }
+#yfc-frame .yfc-handle[data-edge='e'] { right: -3px; top: 12px; bottom: 12px; width: 9px; cursor: ew-resize; }
+#yfc-frame .yfc-handle[data-edge='w'] { left: -3px; top: 12px; bottom: 12px; width: 9px; cursor: ew-resize; }
+#yfc-frame .yfc-handle[data-edge='ne'] { top: -3px; right: -3px; width: 12px; height: 12px; cursor: nesw-resize; }
+#yfc-frame .yfc-handle[data-edge='sw'] { bottom: -3px; left: -3px; width: 12px; height: 12px; cursor: nesw-resize; }
+#yfc-frame .yfc-handle[data-edge='nw'] { top: -3px; left: -3px; width: 12px; height: 12px; cursor: nwse-resize; }
+#yfc-frame .yfc-handle[data-edge='se'] { bottom: -3px; right: -3px; width: 12px; height: 12px; cursor: nwse-resize; }
+
+#yfc-shield { position: fixed; inset: 0; z-index: 2147483003; cursor: grabbing; }
+#yfc-shield[data-mode='n'], #yfc-shield[data-mode='s'] { cursor: ns-resize; }
+#yfc-shield[data-mode='e'], #yfc-shield[data-mode='w'] { cursor: ew-resize; }
+#yfc-shield[data-mode='ne'], #yfc-shield[data-mode='sw'] { cursor: nesw-resize; }
+#yfc-shield[data-mode='nw'], #yfc-shield[data-mode='se'] { cursor: nwse-resize; }
+
+#yfc-menu {
+  position: fixed;
+  z-index: 2147483002;
+  margin: 4px 8px 0 0;
+  padding: 8px 0;
+  list-style: none;
+  min-width: 240px;
+  border-radius: 12px;
+  background: rgb(var(--yfc-tint));
+  color: var(--yfc-fg);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  font: 14px/1.4 Roboto, Arial, sans-serif;
+}
+#yfc-menu .yfc-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  align-items: center;
+  padding: 8px 16px;
+}
+#yfc-menu .yfc-row label { grid-column: 1 / -1; }
+#yfc-menu input[type='range'] { width: 100%; accent-color: #3ea6ff; }
+#yfc-menu .yfc-readout { min-width: 3.5ch; text-align: right; font-variant-numeric: tabular-nums; }

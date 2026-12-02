@@ -1,1 +1,51 @@
 // Runs inside youtube.com/live_chat and live_chat_replay frames.
+// - Injects the "float" button into the chat header while the parent says it's available.
+// - Turns chat backgrounds transparent while floating, so the overlay's glass shows through.
+(() => {
+  if (window.top === window) return; // pop-out chat window: nothing to do
+  const ORIGIN = 'https://www.youtube.com';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const FLOAT_ICON = 'M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 1.98 2 1.98h18c1.1 0 2-.88 2-1.98V5c0-1.1-.9-2-2-2zm0 16.01H3V4.98h18v14.03z';
+  let state = { available: false, floating: false };
+  let button = null;
+
+  function makeButton() {
+    const b = document.createElement('button');
+    b.id = 'yfc-float-btn';
+    b.type = 'button';
+    b.title = 'Float chat over video';
+    b.setAttribute('aria-label', 'Float chat over video');
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    const p = document.createElementNS(SVG_NS, 'path');
+    p.setAttribute('d', FLOAT_ICON);
+    svg.append(p);
+    b.append(svg);
+    b.addEventListener('click', () => window.parent.postMessage({ yfc: 'float' }, ORIGIN));
+    return b;
+  }
+
+  function render() {
+    document.documentElement.classList.toggle('yfc-transparent', state.floating);
+    const header = document.querySelector('yt-live-chat-header-renderer');
+    const want = state.available && !state.floating && header;
+    if (!want) { button?.remove(); return; }
+    button ??= makeButton();
+    if (!header.contains(button)) {
+      const anchor = header.querySelector('#live-chat-header-context-menu') || header.querySelector('#close-button');
+      anchor ? anchor.before(button) : header.append(button);
+    }
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== window.parent || e.origin !== ORIGIN || e.data?.yfc !== 'state') return;
+    state = { available: e.data.available === true, floating: e.data.floating === true };
+    render();
+  });
+
+  // YouTube re-renders the header; put the button back when that happens.
+  new MutationObserver(() => { if (state.available && !state.floating && !button?.isConnected) render(); })
+    .observe(document, { childList: true, subtree: true });
+
+  window.parent.postMessage({ yfc: 'ready' }, ORIGIN);
+})();
