@@ -6,7 +6,7 @@
   const ORIGIN = 'https://www.youtube.com';
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const FLOAT_ICON = 'M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 1.98 2 1.98h18c1.1 0 2-.88 2-1.98V5c0-1.1-.9-2-2-2zm0 16.01H3V4.98h18v14.03z';
-  let state = { available: false, floating: false, layout: 'full', textShadow: false };
+  let state = { available: false, floating: false, layout: 'full', textShadow: false, fontSize: 13, spacing: 2 };
   let button = null;
 
   function makeButton() {
@@ -29,8 +29,13 @@
     const html = document.documentElement;
     html.classList.toggle('yfc-transparent', state.floating);
     html.classList.toggle('yfc-text-shadow', state.floating && state.textShadow);
-    if (state.floating) html.dataset.yfcLayout = state.layout;
-    else delete html.dataset.yfcLayout;
+    if (state.floating) {
+      html.dataset.yfcLayout = state.layout;
+      html.style.setProperty('--yfc-font-size', state.fontSize + 'px');
+      html.style.setProperty('--yfc-spacing', state.spacing + 'px');
+    } else {
+      delete html.dataset.yfcLayout;
+    }
     const header = document.querySelector('yt-live-chat-header-renderer');
     const want = state.available && !state.floating && header;
     if (!want) { button?.remove(); return; }
@@ -44,7 +49,7 @@
   window.addEventListener('message', (e) => {
     if (e.source !== window.parent || e.origin !== ORIGIN || e.data?.yfc !== 'state') return;
     const d = e.data;
-    state = { available: d.available === true, floating: d.floating === true, layout: String(d.layout), textShadow: d.textShadow === true };
+    state = { available: d.available === true, floating: d.floating === true, layout: String(d.layout), textShadow: d.textShadow === true, fontSize: Number(d.fontSize) || 13, spacing: Number(d.spacing) || 0 };
     render();
   });
 

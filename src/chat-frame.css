@@ -45,8 +45,13 @@ html[data-yfc-layout='minimal'] yt-reaction-control-panel-overlay-view-model,
 html[data-yfc-layout='minimal'] [id^='reaction-control-panel'] {
   display: none !important;
 }
-html:is([data-yfc-layout='minimal'], [data-yfc-layout='chatbox']) yt-live-chat-text-message-renderer {
-  padding: 2px 10px !important;
+/* Font size and spacing steppers (vars set by chat-frame.js while floating), all layouts. */
+html[data-yfc-layout] yt-live-chat-item-list-renderer #items yt-live-chat-text-message-renderer {
+  padding: var(--yfc-spacing, 4px) 12px !important;
+}
+html[data-yfc-layout] yt-live-chat-item-list-renderer #items :is(#author-name, #message, #timestamp) {
+  font-size: var(--yfc-font-size, 13px) !important;
+  line-height: 1.4 !important;
 }
 html:is([data-yfc-layout='minimal'], [data-yfc-layout='chatbox']) #contents > #separator { display: none !important; }
 

@@ -179,3 +179,20 @@ html.yfc-floating #chatframe {
 #yfc-menu input[type='checkbox'] { width: 18px; height: 18px; margin: 0; accent-color: #3ea6ff; cursor: pointer; }
 #yfc-menu input[type='range'] { width: 100%; accent-color: #3ea6ff; }
 #yfc-menu .yfc-readout { min-width: 3.5ch; text-align: right; font-variant-numeric: tabular-nums; }
+#yfc-menu .yfc-stepper { display: flex; align-items: center; gap: 4px; }
+#yfc-menu .yfc-stepper .yfc-readout { min-width: 4.5ch; text-align: center; }
+#yfc-menu .yfc-step {
+  all: unset;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(127, 127, 127, 0.4);
+  font-size: 16px;
+  cursor: pointer;
+}
+#yfc-menu .yfc-step:hover { background: var(--yfc-hover); }
+#yfc-menu .yfc-step:focus-visible { outline: 2px solid #3ea6ff; outline-offset: 1px; }
+#yfc-menu .yfc-step:disabled { opacity: 0.35; cursor: default; background: none; }

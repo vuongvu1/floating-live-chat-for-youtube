@@ -63,7 +63,7 @@
   // ---- messaging with the chat iframe ----
   function postChatState() {
     const w = chatWindow();
-    if (w) w.postMessage({ yfc: 'state', available: isFullscreenWithChat(), floating, layout: settings.layout, textShadow: settings.textShadow }, ORIGIN);
+    if (w) w.postMessage({ yfc: 'state', available: isFullscreenWithChat(), floating, layout: settings.layout, textShadow: settings.textShadow, fontSize: settings.fontSize, spacing: settings.spacing }, ORIGIN);
   }
   window.addEventListener('message', (e) => {
     if (e.origin !== ORIGIN || !e.source || e.source !== chatWindow()) return;
@@ -207,9 +207,34 @@
       return chip;
     });
 
+    // (-) value (+) for a px setting in S.RANGES; buttons disable at the ends.
+    const stepper = (key, label) => {
+      const { min, max } = S.RANGES[key];
+      const value = el('span', { class: 'yfc-readout', 'aria-live': 'polite' });
+      const minus = el('button', { type: 'button', class: 'yfc-step', 'aria-label': 'Decrease ' + label.toLowerCase() }, ['\u2212']);
+      const plus = el('button', { type: 'button', class: 'yfc-step', 'aria-label': 'Increase ' + label.toLowerCase() }, ['+']);
+      const show = () => {
+        value.textContent = settings[key] + 'px';
+        minus.disabled = settings[key] <= min;
+        plus.disabled = settings[key] >= max;
+      };
+      const step = (d) => {
+        settings[key] = Math.min(max, Math.max(min, settings[key] + d));
+        show();
+        postChatState();
+        S.saveSettings({ [key]: settings[key] });
+      };
+      minus.addEventListener('click', () => step(-1));
+      plus.addEventListener('click', () => step(1));
+      show();
+      return [el('span', { class: 'yfc-label-inline' }, [label]), el('div', { class: 'yfc-stepper' }, [minus, value, plus])];
+    };
+
     menu = el('ul', { id: 'yfc-menu' }, [
       el('li', { class: 'yfc-row', title: 'How much of the video shows through the chat background. 0% = solid, 100% = fully see-through' }, [el('label', { for: 'yfc-opacity' }, ['Background transparency']), slider, readout]),
       el('li', { class: 'yfc-row', title: 'Which parts of YouTube chat to show while floating' }, [el('span', { class: 'yfc-label', id: 'yfc-layout-label' }, ['Chat layout']), el('div', { class: 'yfc-chips', role: 'group', 'aria-labelledby': 'yfc-layout-label' }, chips)]),
+      el('li', { class: 'yfc-row', title: 'Size of chat message text' }, stepper('fontSize', 'Font size')),
+      el('li', { class: 'yfc-row', title: 'Space above and below each chat message' }, stepper('spacing', 'Spacing')),
       el('li', { class: 'yfc-row yfc-check', title: 'Outline chat text so it stays readable over bright video' }, [el('label', { for: 'yfc-shadow' }, ['Text shadow']), shadow]),
     ]);
     const r = currentRect();

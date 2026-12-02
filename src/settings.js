@@ -3,8 +3,13 @@
   const STORAGE_KEY = 'yfc';
   // Chat layout while floating, least to most chrome (order = settings slider order).
   const LAYOUTS = Object.freeze(['minimal', 'chatbox', 'full']);
-  const DEFAULTS = Object.freeze({ opacity: 0.25, rect: null, wasFloating: false, layout: 'chatbox', textShadow: true });
+  // Stepper settings (px): chat text size and the vertical gap around each message.
+  const RANGES = Object.freeze({ fontSize: { min: 10, max: 24 }, spacing: { min: 0, max: 12 } });
+  const DEFAULTS = Object.freeze({ opacity: 0.25, rect: null, wasFloating: false, layout: 'chatbox', textShadow: true, fontSize: 13, spacing: 2 });
 
+  const inRange = (n, key) => typeof n === 'number' && Number.isFinite(n)
+    ? Math.min(RANGES[key].max, Math.max(RANGES[key].min, Math.round(n)))
+    : DEFAULTS[key];
   const isFrac = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1;
 
   function normalizeSettings(raw) {
@@ -17,7 +22,12 @@
       ? { x: q.x, y: q.y, w: q.w, h: q.h }
       : null;
     const layout = LAYOUTS.includes(r.layout) ? r.layout : DEFAULTS.layout;
-    return { opacity, rect, wasFloating: r.wasFloating === true, layout, textShadow: typeof r.textShadow === 'boolean' ? r.textShadow : DEFAULTS.textShadow };
+    return {
+      opacity, rect, wasFloating: r.wasFloating === true, layout,
+      textShadow: typeof r.textShadow === 'boolean' ? r.textShadow : DEFAULTS.textShadow,
+      fontSize: inRange(r.fontSize, 'fontSize'),
+      spacing: inRange(r.spacing, 'spacing'),
+    };
   }
 
   async function loadSettings() {
@@ -30,5 +40,5 @@
     await chrome.storage.local.set({ [STORAGE_KEY]: next });
   }
 
-  globalThis.YFCSettings = { STORAGE_KEY, DEFAULTS, LAYOUTS, normalizeSettings, loadSettings, saveSettings };
+  globalThis.YFCSettings = { STORAGE_KEY, DEFAULTS, LAYOUTS, RANGES, normalizeSettings, loadSettings, saveSettings };
 })();
