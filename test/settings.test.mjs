@@ -8,8 +8,8 @@ test('garbage input yields defaults', () => {
   for (const raw of [undefined, null, 'garbage']) assert.deepEqual(N(raw), S.DEFAULTS);
 });
 
-test('defaults: half opacity, chat box layout, text shadow on', () => {
-  assert.equal(S.DEFAULTS.opacity, 0.5);
+test('defaults: 75% transparency, chat box layout, text shadow on', () => {
+  assert.equal(S.DEFAULTS.opacity, 0.25); // shown as 75% transparency
   assert.equal(S.DEFAULTS.layout, 'chatbox');
   assert.equal(S.DEFAULTS.textShadow, true);
 });
@@ -18,8 +18,8 @@ test('opacity is clamped to 0..1 and non-numbers fall back to the default', () =
   assert.equal(N({ opacity: 0 }).opacity, 0);
   assert.equal(N({ opacity: -1 }).opacity, 0);
   assert.equal(N({ opacity: 3 }).opacity, 1);
-  assert.equal(N({ opacity: NaN }).opacity, 0.5);
-  assert.equal(N({ opacity: '0.7' }).opacity, 0.5);
+  assert.equal(N({ opacity: NaN }).opacity, 0.25);
+  assert.equal(N({ opacity: '0.7' }).opacity, 0.25);
 });
 
 test('layout accepts only known modes', () => {

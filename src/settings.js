@@ -3,7 +3,7 @@
   const STORAGE_KEY = 'yfc';
   // Chat layout while floating, least to most chrome (order = settings slider order).
   const LAYOUTS = Object.freeze(['minimal', 'chatbox', 'full']);
-  const DEFAULTS = Object.freeze({ opacity: 0.5, rect: null, wasFloating: false, layout: 'chatbox', textShadow: true });
+  const DEFAULTS = Object.freeze({ opacity: 0.25, rect: null, wasFloating: false, layout: 'chatbox', textShadow: true });
 
   const isFrac = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1;
 
