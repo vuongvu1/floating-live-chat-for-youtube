@@ -24,13 +24,17 @@ html.yfc-floating ytd-watch-flexy[squeezeback] #panels-full-bleed-container {
 html.yfc-floating #panels-full-bleed-container #chat-container {
   position: fixed !important;
   left: calc(var(--yfc-x) + var(--yfc-inset)) !important;
-  top: calc(var(--yfc-y) + var(--yfc-header)) !important;
+  top: calc(var(--yfc-y) + var(--yfc-inset)) !important;
   width: calc(var(--yfc-w) - 2 * var(--yfc-inset)) !important;
-  height: calc(var(--yfc-h) - var(--yfc-header) - var(--yfc-inset)) !important;
+  height: calc(var(--yfc-h) - 2 * var(--yfc-inset)) !important;
   margin: 0 !important;
   padding: 0 !important;
   z-index: 2147483001 !important;
   background: transparent !important;
+}
+html.yfc-floating.yfc-full #panels-full-bleed-container #chat-container {
+  top: calc(var(--yfc-y) + var(--yfc-header)) !important;
+  height: calc(var(--yfc-h) - var(--yfc-header) - var(--yfc-inset)) !important;
 }
 html.yfc-floating #panels-full-bleed-container #chat-container ytd-live-chat-frame {
   width: 100% !important;
@@ -39,7 +43,7 @@ html.yfc-floating #panels-full-bleed-container #chat-container ytd-live-chat-fra
   min-height: 0 !important;
   margin: 0 !important;
   border: 0 !important;
-  border-radius: 0 0 8px 8px !important;
+  border-radius: 8px !important;
   background: transparent !important;
   overflow: hidden !important;
 }
@@ -68,8 +72,15 @@ html.yfc-floating #chatframe {
   backdrop-filter: blur(14px);
 }
 
-#yfc-frame .yfc-header {
+/* Drag bar overlaid on the top of the chat. Its own stacking level (above the iframe). */
+#yfc-bar {
+  position: fixed;
+  left: calc(var(--yfc-x) + 1px);
+  top: calc(var(--yfc-y) + 1px);
+  width: calc(var(--yfc-w) - 2px);
   height: var(--yfc-header);
+  z-index: 2147483002;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 2px;
@@ -77,38 +88,40 @@ html.yfc-floating #chatframe {
   cursor: grab;
   user-select: none;
   touch-action: none;
-  /* Own backing so the drag bar, gear and dock stay findable even at 0% opacity. */
   border-radius: 11px 11px 0 0;
-  /* Follows the panel opacity but never fades out: 0% -> 0.4, 50% -> 0.7, 100% -> 1. */
-  background: rgba(var(--yfc-tint), calc(0.4 + 0.6 * var(--yfc-bg-alpha, 1)));
+  color: var(--yfc-fg);
+  font-family: Roboto, Arial, sans-serif;
+  /* Follows the panel opacity, a little more solid so it stays findable: 0% -> 0.15, 50% -> 0.4, 100% -> 0.65. */
+  background: rgba(var(--yfc-tint), calc(0.15 + 0.5 * var(--yfc-bg-alpha, 1)));
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
-#yfc-frame .yfc-grip {
+#yfc-bar .yfc-grip {
   flex: 1;
   height: 4px;
   max-width: 40px;
   margin: 0 auto;
   border-radius: 2px;
   background: currentColor;
-  opacity: 0.35;
+  opacity: 0.45;
   transform: translateX(20px);
 }
-#yfc-frame .yfc-btn,
-#yfc-frame .yfc-btn:focus {
+#yfc-bar .yfc-btn,
+#yfc-bar .yfc-btn:focus {
   all: unset;
   box-sizing: border-box;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   display: grid;
   place-items: center;
   border-radius: 50%;
   cursor: pointer;
   color: inherit;
+  filter: drop-shadow(0 0 1px rgba(var(--yfc-tint), 0.8));
 }
-#yfc-frame .yfc-btn:hover { background: var(--yfc-hover); }
-#yfc-frame .yfc-btn:focus-visible { outline: 2px solid #3ea6ff; }
-#yfc-frame .yfc-btn svg { width: 20px; height: 20px; fill: currentColor; }
+#yfc-bar .yfc-btn:hover { background: var(--yfc-hover); }
+#yfc-bar .yfc-btn:focus-visible { outline: 2px solid #3ea6ff; }
+#yfc-bar .yfc-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
 #yfc-frame .yfc-handle { position: absolute; z-index: 1; touch-action: none; }
 #yfc-frame .yfc-handle[data-edge='n'] { top: -3px; left: 12px; right: 12px; height: 6px; cursor: ns-resize; }
@@ -120,7 +133,7 @@ html.yfc-floating #chatframe {
 #yfc-frame .yfc-handle[data-edge='nw'] { top: -3px; left: -3px; width: 12px; height: 12px; cursor: nwse-resize; }
 #yfc-frame .yfc-handle[data-edge='se'] { bottom: -3px; right: -3px; width: 12px; height: 12px; cursor: nwse-resize; }
 
-#yfc-shield { position: fixed; inset: 0; z-index: 2147483003; cursor: grabbing; }
+#yfc-shield { position: fixed; inset: 0; z-index: 2147483004; cursor: grabbing; }
 #yfc-shield[data-mode='n'], #yfc-shield[data-mode='s'] { cursor: ns-resize; }
 #yfc-shield[data-mode='e'], #yfc-shield[data-mode='w'] { cursor: ew-resize; }
 #yfc-shield[data-mode='ne'], #yfc-shield[data-mode='sw'] { cursor: nesw-resize; }
@@ -128,7 +141,7 @@ html.yfc-floating #chatframe {
 
 #yfc-menu {
   position: fixed;
-  z-index: 2147483002;
+  z-index: 2147483003;
   margin: 4px 8px 0 0;
   padding: 8px 0;
   list-style: none;

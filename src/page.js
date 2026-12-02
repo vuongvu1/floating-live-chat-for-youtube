@@ -9,10 +9,10 @@
   const G = globalThis.YFCGeometry;
   const S = globalThis.YFCSettings;
   const ORIGIN = 'https://www.youtube.com';
-  const HEADER_H = 36;
+  const HEADER_H = 32;
   const INSET = 6; // chat sits inside the frame by this much so edge handles stay grabbable
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const LAYOUT_NAMES = ['Minimal', 'Chat box', 'Full']; // same order as YFCSettings.LAYOUTS
+  const LAYOUT_NAMES = ['Read-only', 'Chat', 'Full']; // same order as YFCSettings.LAYOUTS
   const ICONS = {
     dock: 'M16 20H2V4h14v16zm2-12h4V4h-4v4zm0 12h4v-4h-4v4zm0-6h4v-4h-4v4z',
     gear: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.47.47 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z',
@@ -34,6 +34,7 @@
   let floating = false;
   let frac = null; // current rect as viewport fractions
   let frame = null;
+  let bar = null; // drag bar + gear + dock, floats over the top of the chat
   let menu = null;
   const settingsReady = S.loadSettings().then((s) => { settings = s; }).catch(() => {});
 
@@ -79,6 +80,11 @@
   const viewport = () => [window.innerWidth, window.innerHeight];
   const currentRect = () => G.fromFractions(frac, ...viewport());
 
+  // Full keeps YouTube's own chat header, so the chat starts below our bar instead of under it.
+  function applyLayout() {
+    root.classList.toggle('yfc-full', settings.layout === 'full');
+  }
+
   function applyOpacity(opacity) {
     root.style.setProperty('--yfc-bg-alpha', String(opacity));
     frame?.classList.toggle('yfc-glass', opacity > 0 && opacity < 1); // 0 = fully clear, no blur
@@ -93,6 +99,7 @@
     applyRect(currentRect());
     buildFrame();
     applyOpacity(settings.opacity);
+    applyLayout();
     root.classList.add('yfc-floating');
     root.classList.toggle('yfc-light', !root.hasAttribute('dark'));
     window.dispatchEvent(new Event('resize')); // let the player re-measure its now-wider box
@@ -106,8 +113,9 @@
     floating = false;
     closeMenu();
     frame?.remove();
-    frame = null;
-    root.classList.remove('yfc-floating', 'yfc-light');
+    bar?.remove();
+    frame = bar = null;
+    root.classList.remove('yfc-floating', 'yfc-light', 'yfc-full');
     window.dispatchEvent(new Event('resize'));
     postChatState();
   }
@@ -121,15 +129,16 @@
   function buildFrame() {
     const dockBtn = el('button', { class: 'yfc-btn yfc-dock-btn', type: 'button', 'aria-label': 'Dock chat', title: 'Dock chat' }, [icon(ICONS.dock)]);
     const gearBtn = el('button', { class: 'yfc-btn yfc-gear-btn', type: 'button', 'aria-label': 'Chat overlay settings', title: 'Settings', 'aria-haspopup': 'true', 'aria-expanded': 'false' }, [icon(ICONS.gear)]);
-    const header = el('div', { class: 'yfc-header' }, [el('span', { class: 'yfc-grip', 'aria-hidden': 'true' }), gearBtn, dockBtn]);
-    frame = el('div', { id: 'yfc-frame' }, [header]);
+    // The bar is its own fixed element so it can sit above the chat iframe (the frame paints behind it).
+    bar = el('div', { id: 'yfc-bar' }, [el('span', { class: 'yfc-grip', 'aria-hidden': 'true' }), gearBtn, dockBtn]);
+    frame = el('div', { id: 'yfc-frame' });
     for (const edge of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) frame.append(el('div', { class: 'yfc-handle', 'data-edge': edge }));
     dockBtn.addEventListener('click', dock);
     gearBtn.addEventListener('click', (e) => { e.stopPropagation(); menu ? closeMenu() : openMenu(); });
-    header.addEventListener('pointerdown', (e) => { if (!e.target.closest('.yfc-btn')) startGesture(e, 'move'); });
+    bar.addEventListener('pointerdown', (e) => { if (!e.target.closest('.yfc-btn')) startGesture(e, 'move'); });
     frame.addEventListener('pointerdown', (e) => { const h = e.target.closest('.yfc-handle'); if (h) startGesture(e, h.dataset.edge); });
     // Appended next to the chat so it is always inside the fullscreen element.
-    getChatContainer().parentElement.append(frame);
+    getChatContainer().parentElement.append(frame, bar);
   }
 
   // ---- drag / resize ----
@@ -183,6 +192,7 @@
       chip.addEventListener('click', () => {
         settings.layout = name;
         for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+        applyLayout();
         postChatState();
         S.saveSettings({ layout: name });
       });
@@ -198,14 +208,14 @@
     menu.style.top = r.y + HEADER_H + 'px';
     menu.style.right = Math.max(0, window.innerWidth - (r.x + r.w)) + 'px';
     frame.parentElement.append(menu);
-    frame.querySelector('.yfc-gear-btn').setAttribute('aria-expanded', 'true');
+    bar.querySelector('.yfc-gear-btn').setAttribute('aria-expanded', 'true');
     slider.focus();
   }
   function closeMenu() {
     if (!menu) return;
     menu.remove();
     menu = null;
-    frame?.querySelector('.yfc-gear-btn').setAttribute('aria-expanded', 'false');
+    bar?.querySelector('.yfc-gear-btn').setAttribute('aria-expanded', 'false');
   }
   document.addEventListener('pointerdown', (e) => { if (menu && !menu.contains(e.target) && !e.target.closest('.yfc-gear-btn')) closeMenu(); }, true);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); }, true);
