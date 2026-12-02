@@ -13,30 +13,23 @@
 #yfc-float-btn:focus-visible { outline: 2px solid #3ea6ff; }
 #yfc-float-btn svg { width: 24px; height: 24px; fill: currentColor; }
 
-/* While floating, the overlay frame behind the iframe paints the (glass) background. */
+/* While floating, the overlay frame behind the iframe paints the (glass) background.
+   Only the chat's own structural backgrounds are cleared; popups (menus, emoji picker,
+   Super Chat dialogs) keep theirs. */
 html.yfc-transparent,
 html.yfc-transparent body,
 html.yfc-transparent yt-live-chat-app,
 html.yfc-transparent yt-live-chat-renderer,
 html.yfc-transparent yt-live-chat-header-renderer,
-html.yfc-transparent #panel-pages,
-html.yfc-transparent #input-panel,
+html.yfc-transparent yt-live-chat-renderer > #contents,
+html.yfc-transparent yt-live-chat-renderer #chat-messages,
+html.yfc-transparent yt-live-chat-renderer #panel-pages,
+html.yfc-transparent yt-live-chat-renderer #input-panel,
+html.yfc-transparent yt-live-chat-renderer #ticker,
+html.yfc-transparent yt-live-chat-ticker-renderer,
 html.yfc-transparent yt-live-chat-message-input-renderer,
 html.yfc-transparent yt-live-chat-message-renderer,
-html.yfc-transparent yt-live-chat-restricted-participation-renderer,
-html.yfc-transparent yt-live-chat-viewer-engagement-message-renderer,
-html.yfc-transparent #ticker,
-html.yfc-transparent yt-live-chat-ticker-renderer,
-html.yfc-transparent yt-live-chat-banner-manager,
-html.yfc-transparent #item-list,
-html.yfc-transparent #contents {
+html.yfc-transparent yt-live-chat-restricted-participation-renderer {
   background: transparent !important;
   background-color: transparent !important;
-}
-html.yfc-transparent {
-  --yt-live-chat-background-color: transparent;
-  --yt-live-chat-header-background-color: transparent;
-  --yt-live-chat-action-panel-background-color: transparent;
-  --yt-spec-base-background: transparent;
-  --yt-spec-general-background-a: transparent;
 }

@@ -60,7 +60,9 @@
   window.addEventListener('message', (e) => {
     if (e.origin !== ORIGIN || !e.source || e.source !== chatWindow()) return;
     const type = e.data?.yfc;
-    if (type === 'ready') postChatState();
+    // The chat frame (re)loads when YouTube moves it into fullscreen, possibly after the
+    // watch-flexy attributes changed; re-run detection rather than only echoing state.
+    if (type === 'ready') sync();
     else if (type === 'float' && isFullscreenWithChat()) float();
   });
 

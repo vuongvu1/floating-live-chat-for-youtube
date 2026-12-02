@@ -10,7 +10,7 @@ test('firefox build adds the fixed gecko id', () => {
   assert.deepEqual(buildManifest(base, 'firefox').browser_specific_settings, {
     gecko: {
       id: '{f7e6e6a3-c308-4bed-9330-87c74060289a}',
-      strict_min_version: '115.0',
+      strict_min_version: '140.0',
       data_collection_permissions: { required: ['none'] },
     },
   });
