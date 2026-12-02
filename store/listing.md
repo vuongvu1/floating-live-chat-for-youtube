@@ -1,0 +1,37 @@
+# Store listing — Floating Live Chat for YouTube
+
+Used for both the Chrome Web Store and Firefox Add-ons (AMO).
+
+## Name
+Floating Live Chat for YouTube
+
+## Short description (≤ 132 chars)
+Watch YouTube live streams fullscreen with chat floating on top: move it, resize it, and give it a see-through glass background.
+
+## Category
+Chrome Web Store: Social & Communication (alternative: Entertainment)
+AMO: Social & Communication
+
+## Full description
+YouTube's fullscreen live chat sits next to the video and shrinks it. Closing chat isn't great either: the streamer's on-screen chat runs seconds behind, and you can't type.
+
+Floating Live Chat keeps YouTube's real chat and lifts it on top of the video, so the video uses your whole screen.
+
+• One click: a new button in the chat header (fullscreen only) floats the chat over the video
+• Drag the top bar to move it; drag any edge or corner to resize
+• Gear menu → Background opacity. Below 100% the chat gets a frosted-glass background, so you can still see the stream behind it
+• It's YouTube's own chat, so typing, emoji, Super Chat and chat replay on past streams all keep working, with no delay
+• Remembers where you put it, its size and opacity
+• The dock button puts chat back in the side panel; leaving fullscreen restores YouTube's normal layout
+
+No account, no tracking, no data leaves your browser.
+
+## Screenshots to capture (1280×800)
+1. Fullscreen live stream, chat floating bottom-right at 100% opacity
+2. Same at ~40% opacity showing the glass blur over the video
+3. Gear menu open with the opacity slider
+4. Chat header with the "Float chat over video" button highlighted (before floating)
+5. Chat resized tall and narrow on the left edge, to show free placement
+
+## Support / homepage
+(add repository or support URL before submitting)
