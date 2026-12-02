@@ -12,7 +12,13 @@
   const HEADER_H = 32;
   const INSET = 6; // chat sits inside the frame by this much so edge handles stay grabbable
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const LAYOUT_NAMES = ['Read-only', 'Chat', 'Full']; // same order as YFCSettings.LAYOUTS
+  // Same order as YFCSettings.LAYOUTS.
+  const LAYOUT_NAMES = ['Minimal', 'Chat box', 'Full'];
+  const LAYOUT_TIPS = [
+    'Messages only: no chat header, message box, donate or reactions',
+    'Messages and the message box (with donate and reactions); no chat header',
+    "YouTube's full chat, including the Top chat header",
+  ];
   const ICONS = {
     dock: 'M16 20H2V4h14v16zm2-12h4V4h-4v4zm0 12h4v-4h-4v4zm0-6h4v-4h-4v4z',
     gear: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.47.47 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z',
@@ -189,7 +195,7 @@
     shadow.addEventListener('change', () => { settings.textShadow = shadow.checked; postChatState(); S.saveSettings({ textShadow: shadow.checked }); });
 
     const chips = S.LAYOUTS.map((name, i) => {
-      const chip = el('button', { type: 'button', class: 'yfc-chip', 'aria-pressed': String(name === settings.layout) }, [LAYOUT_NAMES[i]]);
+      const chip = el('button', { type: 'button', class: 'yfc-chip', title: LAYOUT_TIPS[i], 'aria-pressed': String(name === settings.layout) }, [LAYOUT_NAMES[i]]);
       chip.addEventListener('click', () => {
         settings.layout = name;
         for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
@@ -201,9 +207,9 @@
     });
 
     menu = el('ul', { id: 'yfc-menu' }, [
-      el('li', { class: 'yfc-row' }, [el('label', { for: 'yfc-opacity' }, ['Background transparency']), slider, readout]),
-      el('li', { class: 'yfc-row' }, [el('span', { class: 'yfc-label', id: 'yfc-layout-label' }, ['Chat layout']), el('div', { class: 'yfc-chips', role: 'group', 'aria-labelledby': 'yfc-layout-label' }, chips)]),
-      el('li', { class: 'yfc-row yfc-check' }, [el('label', { for: 'yfc-shadow' }, ['Text shadow']), shadow]),
+      el('li', { class: 'yfc-row', title: 'How much of the video shows through the chat background. 0% = solid, 100% = fully see-through' }, [el('label', { for: 'yfc-opacity' }, ['Background transparency']), slider, readout]),
+      el('li', { class: 'yfc-row', title: 'Which parts of YouTube chat to show while floating' }, [el('span', { class: 'yfc-label', id: 'yfc-layout-label' }, ['Chat layout']), el('div', { class: 'yfc-chips', role: 'group', 'aria-labelledby': 'yfc-layout-label' }, chips)]),
+      el('li', { class: 'yfc-row yfc-check', title: 'Outline chat text so it stays readable over bright video' }, [el('label', { for: 'yfc-shadow' }, ['Text shadow']), shadow]),
     ]);
     const r = currentRect();
     menu.style.top = r.y + HEADER_H + 'px';
