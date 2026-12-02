@@ -52,5 +52,8 @@
   new MutationObserver(() => { if (state.available && !state.floating && !button?.isConnected) render(); })
     .observe(document, { childList: true, subtree: true });
 
+  // Clicks in here never reach the parent page; tell it so it can close the settings menu.
+  document.addEventListener('pointerdown', () => window.parent.postMessage({ yfc: 'pointerdown' }, ORIGIN), true);
+
   window.parent.postMessage({ yfc: 'ready' }, ORIGIN);
 })();

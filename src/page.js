@@ -72,6 +72,7 @@
     // watch-flexy attributes changed; re-run detection rather than only echoing state.
     if (type === 'ready') sync();
     else if (type === 'float' && isFullscreenWithChat()) float();
+    else if (type === 'pointerdown') closeMenu();
   });
 
   // ---- geometry ----
