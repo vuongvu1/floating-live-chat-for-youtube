@@ -1,7 +1,7 @@
 # YouTube Floating Fullscreen Chat — Design
 
 Date: 2026-12-02
-Status: draft, awaiting approval
+Status: approved 2026-12-02
 
 ## Intent
 
@@ -29,6 +29,7 @@ chat stays real-time and fully usable (read, type, send, emoji, Super Chat).
 - Works for live streams and for chat replay on past streams; replay stays in
   sync with video time.
 - Runs on Chromium browsers (Chrome, Edge, Brave, Arc) and Firefox.
+- Published to the Chrome Web Store and Firefox Add-ons (AMO).
 
 ## Non-goals
 
@@ -90,9 +91,17 @@ fullscreen video. Rejected.
 
 - Browsers: Chromium + Firefox from one codebase, Manifest V3.
 - Approach A (restyle in place).
-- Tech: plain JavaScript and CSS, no build step, no framework, no
-  dependencies. Loadable unpacked in Chrome and as a temporary add-on in
-  Firefox. (Builder's call, user did not object.)
+- Tech: plain JavaScript and CSS, no framework, no runtime dependencies.
+  Source loads unpacked in Chrome / as a temporary add-on in Firefox for dev.
+- Distribution: published to Chrome Web Store and Firefox Add-ons. Needs:
+  - a small packaging script producing one zip per browser (manifests differ,
+    e.g. Firefox `browser_specific_settings.gecko.id`; avoid a background
+    script entirely if possible so the difference stays minimal)
+  - minimal permissions: `storage` only; host match limited to
+    `https://www.youtube.com/*` (main page + `live_chat*` frames)
+  - icons (16/32/48/128), store listing text and screenshots
+  - privacy statement: no data collected, nothing leaves the browser
+  - semantic versioning; one version number shared by both packages
 - Entry point: a button injected into the YouTube live chat panel header,
   visible only while in fullscreen.
 - Overlay controls: drag to move; resize from all four edges and four corners;
@@ -104,8 +113,11 @@ fullscreen video. Rejected.
 ## Proposed defaults (builder's calls, user can correct)
 
 - Overlay remembers position, size and opacity across videos and sessions
-  (`storage.local`), and reopens in floating mode if it was floating last
-  time fullscreen was used.
+  (`storage.local`). "Reopen floating" means: if it was floating last time,
+  then whenever YouTube's chat panel appears in fullscreen it floats straight
+  away. The extension never opens chat itself; if the user closed chat,
+  nothing happens. Closing chat via YouTube's own control while floating
+  hides the overlay along with the panel.
 - Position/size stored relative to the viewport (fractions), so they survive
   screen-size changes; clamped so the overlay is always fully on screen.
 - First-use default: right side of screen, about 360 px wide × 70% of screen
