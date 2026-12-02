@@ -12,6 +12,7 @@
   const HEADER_H = 36;
   const INSET = 6; // chat sits inside the frame by this much so edge handles stay grabbable
   const SVG_NS = 'http://www.w3.org/2000/svg';
+  const LAYOUT_NAMES = ['Minimal', 'Chat box', 'Full']; // same order as YFCSettings.LAYOUTS
   const ICONS = {
     dock: 'M16 20H2V4h14v16zm2-12h4V4h-4v4zm0 12h4v-4h-4v4zm0-6h4v-4h-4v4z',
     gear: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.47.47 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z',
@@ -55,7 +56,7 @@
   // ---- messaging with the chat iframe ----
   function postChatState() {
     const w = chatWindow();
-    if (w) w.postMessage({ yfc: 'state', available: isFullscreenWithChat(), floating }, ORIGIN);
+    if (w) w.postMessage({ yfc: 'state', available: isFullscreenWithChat(), floating, layout: settings.layout, textShadow: settings.textShadow }, ORIGIN);
   }
   window.addEventListener('message', (e) => {
     if (e.origin !== ORIGIN || !e.source || e.source !== chatWindow()) return;
@@ -80,7 +81,7 @@
 
   function applyOpacity(opacity) {
     root.style.setProperty('--yfc-bg-alpha', String(opacity));
-    frame?.classList.toggle('yfc-glass', opacity < 1);
+    frame?.classList.toggle('yfc-glass', opacity > 0 && opacity < 1); // 0 = fully clear, no blur
   }
 
   // ---- float / dock ----
@@ -169,11 +170,29 @@
   function openMenu() {
     const pct = Math.round(settings.opacity * 100);
     const readout = el('span', { class: 'yfc-readout' }, [pct + '%']);
-    const slider = el('input', { type: 'range', min: '20', max: '100', step: '5', value: String(pct), id: 'yfc-opacity', 'aria-label': 'Background opacity' });
+    const slider = el('input', { type: 'range', min: '0', max: '100', step: '5', value: String(pct), id: 'yfc-opacity', 'aria-label': 'Background opacity' });
     slider.addEventListener('input', () => { readout.textContent = slider.value + '%'; settings.opacity = slider.value / 100; applyOpacity(settings.opacity); });
     slider.addEventListener('change', () => S.saveSettings({ opacity: settings.opacity }));
-    menu = el('ul', { id: 'yfc-menu', role: 'menu' }, [
+
+    const shadow = el('input', { type: 'checkbox', id: 'yfc-shadow' });
+    shadow.checked = settings.textShadow;
+    shadow.addEventListener('change', () => { settings.textShadow = shadow.checked; postChatState(); S.saveSettings({ textShadow: shadow.checked }); });
+
+    const li = S.LAYOUTS.indexOf(settings.layout);
+    const layoutOut = el('span', { class: 'yfc-readout' }, [LAYOUT_NAMES[li]]);
+    const layout = el('input', { type: 'range', min: '0', max: String(S.LAYOUTS.length - 1), step: '1', value: String(li), id: 'yfc-layout', 'aria-valuetext': LAYOUT_NAMES[li] });
+    layout.addEventListener('input', () => {
+      settings.layout = S.LAYOUTS[layout.value];
+      layoutOut.textContent = LAYOUT_NAMES[layout.value];
+      layout.setAttribute('aria-valuetext', LAYOUT_NAMES[layout.value]);
+      postChatState();
+    });
+    layout.addEventListener('change', () => S.saveSettings({ layout: settings.layout }));
+
+    menu = el('ul', { id: 'yfc-menu' }, [
       el('li', { class: 'yfc-row' }, [el('label', { for: 'yfc-opacity' }, ['Background opacity']), slider, readout]),
+      el('li', { class: 'yfc-row' }, [el('label', { for: 'yfc-layout' }, ['Chat layout']), layout, layoutOut]),
+      el('li', { class: 'yfc-row yfc-check' }, [el('label', { for: 'yfc-shadow' }, ['Text shadow']), shadow]),
     ]);
     const r = currentRect();
     menu.style.top = r.y + HEADER_H + 'px';

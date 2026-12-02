@@ -77,6 +77,11 @@ html.yfc-floating #chatframe {
   cursor: grab;
   user-select: none;
   touch-action: none;
+  /* Own backing so the drag bar, gear and dock stay findable even at 0% opacity. */
+  border-radius: 11px 11px 0 0;
+  background: rgba(var(--yfc-tint), 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 #yfc-frame .yfc-grip {
   flex: 1;
@@ -141,5 +146,7 @@ html.yfc-floating #chatframe {
   padding: 8px 16px;
 }
 #yfc-menu .yfc-row label { grid-column: 1 / -1; }
+#yfc-menu .yfc-check label { grid-column: 1; cursor: pointer; }
+#yfc-menu input[type='checkbox'] { width: 18px; height: 18px; margin: 0; accent-color: #3ea6ff; cursor: pointer; }
 #yfc-menu input[type='range'] { width: 100%; accent-color: #3ea6ff; }
 #yfc-menu .yfc-readout { min-width: 3.5ch; text-align: right; font-variant-numeric: tabular-nums; }

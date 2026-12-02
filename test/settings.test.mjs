@@ -8,11 +8,29 @@ test('garbage input yields defaults', () => {
   for (const raw of [undefined, null, 'garbage']) assert.deepEqual(N(raw), S.DEFAULTS);
 });
 
-test('opacity is clamped to 0.2..1 and non-numbers fall back to 1', () => {
-  assert.equal(N({ opacity: 0.05 }).opacity, 0.2);
+test('defaults: half opacity, chat box layout, no text shadow', () => {
+  assert.equal(S.DEFAULTS.opacity, 0.5);
+  assert.equal(S.DEFAULTS.layout, 'chatbox');
+  assert.equal(S.DEFAULTS.textShadow, false);
+});
+
+test('opacity is clamped to 0..1 and non-numbers fall back to the default', () => {
+  assert.equal(N({ opacity: 0 }).opacity, 0);
+  assert.equal(N({ opacity: -1 }).opacity, 0);
   assert.equal(N({ opacity: 3 }).opacity, 1);
-  assert.equal(N({ opacity: NaN }).opacity, 1);
-  assert.equal(N({ opacity: '0.5' }).opacity, 1);
+  assert.equal(N({ opacity: NaN }).opacity, 0.5);
+  assert.equal(N({ opacity: '0.7' }).opacity, 0.5);
+});
+
+test('layout accepts only known modes', () => {
+  for (const l of S.LAYOUTS) assert.equal(N({ layout: l }).layout, l);
+  assert.deepEqual(S.LAYOUTS, ['minimal', 'chatbox', 'full']);
+  assert.equal(N({ layout: 'huge' }).layout, 'chatbox');
+});
+
+test('textShadow only accepts true booleans', () => {
+  assert.equal(N({ textShadow: 1 }).textShadow, false);
+  assert.equal(N({ textShadow: true }).textShadow, true);
 });
 
 test('valid fractional rect is kept', () => {

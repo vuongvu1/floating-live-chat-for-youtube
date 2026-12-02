@@ -33,3 +33,28 @@ html.yfc-transparent yt-live-chat-restricted-participation-renderer {
   background: transparent !important;
   background-color: transparent !important;
 }
+
+/* Layouts while floating (html[data-yfc-layout], set by chat-frame.js). Our overlay's own
+   header (gear + dock) lives outside this iframe, so it stays in every layout. */
+html[data-yfc-layout='minimal'] yt-live-chat-header-renderer,
+html[data-yfc-layout='minimal'] #ticker,
+html[data-yfc-layout='minimal'] #panel-pages,
+html[data-yfc-layout='chatbox'] yt-live-chat-header-renderer,
+html[data-yfc-layout='chatbox'] #ticker,
+html[data-yfc-layout='chatbox'] #product-picker,
+html:is([data-yfc-layout='minimal'], [data-yfc-layout='chatbox']) yt-reaction-control-panel-overlay-view-model,
+html:is([data-yfc-layout='minimal'], [data-yfc-layout='chatbox']) [id^='reaction-control-panel'] {
+  display: none !important;
+}
+html:is([data-yfc-layout='minimal'], [data-yfc-layout='chatbox']) yt-live-chat-text-message-renderer {
+  padding: 2px 10px !important;
+}
+html:is([data-yfc-layout='minimal'], [data-yfc-layout='chatbox']) #contents > #separator { display: none !important; }
+
+/* Text shadow for reading over bright video at low opacity. */
+html.yfc-text-shadow yt-live-chat-item-list-renderer #items {
+  text-shadow: 0 0 2px #000, 0 1px 3px #000;
+}
+html.yfc-text-shadow:not([dark]) yt-live-chat-item-list-renderer #items {
+  text-shadow: 0 0 2px #fff, 0 1px 3px #fff;
+}
