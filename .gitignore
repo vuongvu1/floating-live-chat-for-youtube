@@ -1,1 +1,4 @@
 .remember/
+.superpowers/
+dist/
+node_modules/
