@@ -178,20 +178,20 @@
     shadow.checked = settings.textShadow;
     shadow.addEventListener('change', () => { settings.textShadow = shadow.checked; postChatState(); S.saveSettings({ textShadow: shadow.checked }); });
 
-    const li = S.LAYOUTS.indexOf(settings.layout);
-    const layoutOut = el('span', { class: 'yfc-readout' }, [LAYOUT_NAMES[li]]);
-    const layout = el('input', { type: 'range', min: '0', max: String(S.LAYOUTS.length - 1), step: '1', value: String(li), id: 'yfc-layout', 'aria-valuetext': LAYOUT_NAMES[li] });
-    layout.addEventListener('input', () => {
-      settings.layout = S.LAYOUTS[layout.value];
-      layoutOut.textContent = LAYOUT_NAMES[layout.value];
-      layout.setAttribute('aria-valuetext', LAYOUT_NAMES[layout.value]);
-      postChatState();
+    const chips = S.LAYOUTS.map((name, i) => {
+      const chip = el('button', { type: 'button', class: 'yfc-chip', 'aria-pressed': String(name === settings.layout) }, [LAYOUT_NAMES[i]]);
+      chip.addEventListener('click', () => {
+        settings.layout = name;
+        for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+        postChatState();
+        S.saveSettings({ layout: name });
+      });
+      return chip;
     });
-    layout.addEventListener('change', () => S.saveSettings({ layout: settings.layout }));
 
     menu = el('ul', { id: 'yfc-menu' }, [
       el('li', { class: 'yfc-row' }, [el('label', { for: 'yfc-opacity' }, ['Background opacity']), slider, readout]),
-      el('li', { class: 'yfc-row' }, [el('label', { for: 'yfc-layout' }, ['Chat layout']), layout, layoutOut]),
+      el('li', { class: 'yfc-row' }, [el('span', { class: 'yfc-label', id: 'yfc-layout-label' }, ['Chat layout']), el('div', { class: 'yfc-chips', role: 'group', 'aria-labelledby': 'yfc-layout-label' }, chips)]),
       el('li', { class: 'yfc-row yfc-check' }, [el('label', { for: 'yfc-shadow' }, ['Text shadow']), shadow]),
     ]);
     const r = currentRect();

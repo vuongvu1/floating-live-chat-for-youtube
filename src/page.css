@@ -79,7 +79,8 @@ html.yfc-floating #chatframe {
   touch-action: none;
   /* Own backing so the drag bar, gear and dock stay findable even at 0% opacity. */
   border-radius: 11px 11px 0 0;
-  background: rgba(var(--yfc-tint), 0.55);
+  /* Follows the panel opacity but never fades out: 0% -> 0.4, 50% -> 0.7, 100% -> 1. */
+  background: rgba(var(--yfc-tint), calc(0.4 + 0.6 * var(--yfc-bg-alpha, 1)));
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -145,7 +146,22 @@ html.yfc-floating #chatframe {
   align-items: center;
   padding: 8px 16px;
 }
-#yfc-menu .yfc-row label { grid-column: 1 / -1; }
+#yfc-menu .yfc-row label, #yfc-menu .yfc-label, #yfc-menu .yfc-chips { grid-column: 1 / -1; }
+#yfc-menu .yfc-chips { display: flex; gap: 6px; }
+#yfc-menu .yfc-chip {
+  all: unset;
+  flex: 1;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 127, 127, 0.4);
+  text-align: center;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#yfc-menu .yfc-chip:hover { background: var(--yfc-hover); }
+#yfc-menu .yfc-chip:focus-visible { outline: 2px solid #3ea6ff; outline-offset: 1px; }
+#yfc-menu .yfc-chip[aria-pressed='true'] { background: var(--yfc-fg); color: rgb(var(--yfc-tint)); border-color: var(--yfc-fg); }
 #yfc-menu .yfc-check label { grid-column: 1; cursor: pointer; }
 #yfc-menu input[type='checkbox'] { width: 18px; height: 18px; margin: 0; accent-color: #3ea6ff; cursor: pointer; }
 #yfc-menu input[type='range'] { width: 100%; accent-color: #3ea6ff; }

@@ -3,7 +3,7 @@
   const STORAGE_KEY = 'yfc';
   // Chat layout while floating, least to most chrome (order = settings slider order).
   const LAYOUTS = Object.freeze(['minimal', 'chatbox', 'full']);
-  const DEFAULTS = Object.freeze({ opacity: 0.5, rect: null, wasFloating: false, layout: 'chatbox', textShadow: false });
+  const DEFAULTS = Object.freeze({ opacity: 0.5, rect: null, wasFloating: false, layout: 'chatbox', textShadow: true });
 
   const isFrac = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1;
 
@@ -17,7 +17,7 @@
       ? { x: q.x, y: q.y, w: q.w, h: q.h }
       : null;
     const layout = LAYOUTS.includes(r.layout) ? r.layout : DEFAULTS.layout;
-    return { opacity, rect, wasFloating: r.wasFloating === true, layout, textShadow: r.textShadow === true };
+    return { opacity, rect, wasFloating: r.wasFloating === true, layout, textShadow: typeof r.textShadow === 'boolean' ? r.textShadow : DEFAULTS.textShadow };
   }
 
   async function loadSettings() {
