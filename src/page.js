@@ -177,10 +177,11 @@
 
   // ---- settings menu ----
   function openMenu() {
-    const pct = Math.round(settings.opacity * 100);
+    // Shown as transparency (100% = see-through); stored as opacity.
+    const pct = Math.round((1 - settings.opacity) * 100);
     const readout = el('span', { class: 'yfc-readout' }, [pct + '%']);
-    const slider = el('input', { type: 'range', min: '0', max: '100', step: '5', value: String(pct), id: 'yfc-opacity', 'aria-label': 'Background opacity' });
-    slider.addEventListener('input', () => { readout.textContent = slider.value + '%'; settings.opacity = slider.value / 100; applyOpacity(settings.opacity); });
+    const slider = el('input', { type: 'range', min: '0', max: '100', step: '5', value: String(pct), id: 'yfc-opacity' });
+    slider.addEventListener('input', () => { readout.textContent = slider.value + '%'; settings.opacity = 1 - slider.value / 100; applyOpacity(settings.opacity); });
     slider.addEventListener('change', () => S.saveSettings({ opacity: settings.opacity }));
 
     const shadow = el('input', { type: 'checkbox', id: 'yfc-shadow' });
@@ -200,7 +201,7 @@
     });
 
     menu = el('ul', { id: 'yfc-menu' }, [
-      el('li', { class: 'yfc-row' }, [el('label', { for: 'yfc-opacity' }, ['Background opacity']), slider, readout]),
+      el('li', { class: 'yfc-row' }, [el('label', { for: 'yfc-opacity' }, ['Background transparency']), slider, readout]),
       el('li', { class: 'yfc-row' }, [el('span', { class: 'yfc-label', id: 'yfc-layout-label' }, ['Chat layout']), el('div', { class: 'yfc-chips', role: 'group', 'aria-labelledby': 'yfc-layout-label' }, chips)]),
       el('li', { class: 'yfc-row yfc-check' }, [el('label', { for: 'yfc-shadow' }, ['Text shadow']), shadow]),
     ]);

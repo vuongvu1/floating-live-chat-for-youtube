@@ -41,9 +41,8 @@ html[data-yfc-layout='minimal'] #ticker,
 html[data-yfc-layout='minimal'] #panel-pages,
 html[data-yfc-layout='chatbox'] yt-live-chat-header-renderer,
 html[data-yfc-layout='chatbox'] #ticker,
-html[data-yfc-layout='chatbox'] #product-picker,
-html:is([data-yfc-layout='minimal'], [data-yfc-layout='chatbox']) yt-reaction-control-panel-overlay-view-model,
-html:is([data-yfc-layout='minimal'], [data-yfc-layout='chatbox']) [id^='reaction-control-panel'] {
+html[data-yfc-layout='minimal'] yt-reaction-control-panel-overlay-view-model,
+html[data-yfc-layout='minimal'] [id^='reaction-control-panel'] {
   display: none !important;
 }
 html:is([data-yfc-layout='minimal'], [data-yfc-layout='chatbox']) yt-live-chat-text-message-renderer {

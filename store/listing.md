@@ -19,19 +19,19 @@ Floating Live Chat keeps YouTube's real chat and lifts it on top of the video, s
 
 • One click: a new button in the chat header (fullscreen only) floats the chat over the video
 • Drag the top bar to move it; drag any edge or corner to resize
-• Gear menu → Background opacity (0–100%). In between, the chat gets a frosted-glass background; at 0% it floats straight over the video
-• Gear menu → Chat layout: Read-only (messages only), Chat (messages + message box, the default) or Full YouTube chat
+• Gear menu → Background transparency (0–100%). In between, the chat gets a frosted-glass background; at 100% it floats straight over the video
+• Gear menu → Chat layout: Read-only (messages only), Chat (messages + YouTube's message box, donate and reactions; the default) or Full YouTube chat
 • Gear menu → Text shadow, to keep messages readable over bright scenes
 • It's YouTube's own chat, so typing, emoji, Super Chat and chat replay on past streams all keep working, with no delay
-• Remembers where you put it, its size and opacity
+• Remembers where you put it, its size, transparency and layout
 • The dock button puts chat back in the side panel; leaving fullscreen restores YouTube's normal layout
 
 No account, no tracking, no data leaves your browser.
 
 ## Screenshots to capture (1280×800)
-1. Fullscreen live stream, chat floating bottom-right at 100% opacity
-2. Same at ~40% opacity showing the glass blur over the video
-3. Gear menu open with the opacity slider
+1. Fullscreen live stream, chat floating bottom-right at 0% transparency
+2. Same at ~60% transparency showing the glass blur over the video
+3. Gear menu open with the transparency slider and layout chips
 4. Chat header with the "Float chat over video" button highlighted (before floating)
 5. Chat resized tall and narrow on the left edge, to show free placement
 
