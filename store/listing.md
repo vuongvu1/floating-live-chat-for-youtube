@@ -17,7 +17,7 @@ YouTube's fullscreen live chat sits next to the video and shrinks it. Closing ch
 
 Floating Live Chat keeps YouTube's real chat and lifts it on top of the video, so the video uses your whole screen.
 
-• One click: a new button in the chat header (fullscreen only) floats the chat over the video
+• Works right away: go fullscreen and chat floats over the video. Prefer the side panel? One click docks it (remembered), and a button in the chat header floats it again
 • Drag the top bar to move it; drag any edge or corner to resize
 • Gear menu → Background transparency (0–100%). In between, the chat gets a frosted-glass background; at 100% it floats straight over the video
 • Gear menu → Chat layout: Minimal (messages only), Chat box (messages + YouTube's message box, donate and reactions; the default) or Full YouTube chat
@@ -34,7 +34,7 @@ No account, no tracking, no data leaves your browser.
 1. Fullscreen live stream, chat floating bottom-right at 0% transparency
 2. Same at ~60% transparency showing the glass blur over the video
 3. Gear menu open with the transparency slider and layout chips
-4. Chat header with the "Float chat over video" button highlighted (before floating)
+4. Docked chat with the "Float chat over video" button highlighted in the chat header
 5. Chat resized tall and narrow on the left edge, to show free placement
 
 ## Support / homepage

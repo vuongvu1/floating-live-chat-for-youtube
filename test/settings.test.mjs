@@ -44,9 +44,10 @@ test('out-of-range or empty rect is dropped', () => {
   assert.equal(N({ rect: { x: 0, y: 0, w: 0, h: 0.5 } }).rect, null);
 });
 
-test('wasFloating only accepts true booleans', () => {
-  assert.equal(N({ wasFloating: 'yes' }).wasFloating, false);
-  assert.equal(N({ wasFloating: true }).wasFloating, true);
+test('wasFloating: new installs float, a saved dock choice is kept', () => {
+  assert.equal(S.DEFAULTS.wasFloating, true);
+  assert.equal(N({ wasFloating: false }).wasFloating, false);
+  assert.equal(N({ wasFloating: 'yes' }).wasFloating, true);
 });
 
 test('fontSize and spacing are rounded, clamped to their ranges, and default otherwise', () => {

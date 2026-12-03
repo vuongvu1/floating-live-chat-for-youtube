@@ -21,7 +21,7 @@ Design: `docs/superpowers/specs/2026-12-02-youtube-floating-chat-design.md` · P
 - **Chrome:** `chrome://extensions` → Developer mode → *Load unpacked* → `src/`.
 - **Firefox:** `about:debugging#/runtime/this-firefox` → *Load Temporary Add-on* → `src/manifest.json` (removed on browser restart).
 
-Then open a live stream (or a past stream with chat replay), open chat, go fullscreen, and click the float button in the chat header.
+Then open a live stream (or a past stream with chat replay), open chat, and go fullscreen: chat floats over the video. The dock button on its bar puts it back in the side panel (remembered); the float button in the chat header brings it back.
 
 ```sh
 npm test          # node --test, no dependencies (Node ≥ 22)
