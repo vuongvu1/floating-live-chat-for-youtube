@@ -31,7 +31,10 @@
   function syncTheme() {
     const url = new URL(location.href);
     const forced = url.searchParams.has('yfc_dark');
-    if (state.floating && !forced && !document.documentElement.hasAttribute('dark')) {
+    // YouTube may load the frame with dark_theme itself (e.g. its dark fullscreen panel) before
+    // html[dark] shows up: that one is YouTube's, never ours to add or strip.
+    const youtubeDark = !forced && url.searchParams.get('dark_theme') === '1';
+    if (state.floating && !forced && !youtubeDark && !document.documentElement.hasAttribute('dark')) {
       url.searchParams.set('dark_theme', '1');
       url.searchParams.set('yfc_dark', '1');
     } else if (!state.floating && forced) {
