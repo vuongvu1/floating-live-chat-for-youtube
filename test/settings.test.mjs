@@ -60,3 +60,9 @@ test('fontSize and spacing are rounded, clamped to their ranges, and default oth
   assert.equal(N({ spacing: 40 }).spacing, S.RANGES.spacing.max);
   assert.equal(N({ spacing: NaN }).spacing, 4);
 });
+
+test('autoHideInput is off by default and only true when stored as true', () => {
+  assert.equal(S.DEFAULTS.autoHideInput, false);
+  assert.equal(N({ autoHideInput: true }).autoHideInput, true);
+  assert.equal(N({ autoHideInput: 'yes' }).autoHideInput, false);
+});

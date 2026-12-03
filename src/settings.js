@@ -5,7 +5,7 @@
   const LAYOUTS = Object.freeze(['minimal', 'chatbox', 'full']);
   // Stepper settings (px): chat text size and the vertical gap around each message.
   const RANGES = Object.freeze({ fontSize: { min: 10, max: 24 }, spacing: { min: 0, max: 16 } });
-  const DEFAULTS = Object.freeze({ opacity: 0.25, rect: null, wasFloating: false, layout: 'chatbox', textShadow: true, fontSize: 13, spacing: 4 });
+  const DEFAULTS = Object.freeze({ opacity: 0.25, rect: null, wasFloating: false, layout: 'chatbox', textShadow: true, autoHideInput: false, fontSize: 13, spacing: 4 });
 
   const inRange = (n, key) => typeof n === 'number' && Number.isFinite(n)
     ? Math.min(RANGES[key].max, Math.max(RANGES[key].min, Math.round(n)))
@@ -25,6 +25,7 @@
     return {
       opacity, rect, wasFloating: r.wasFloating === true, layout,
       textShadow: typeof r.textShadow === 'boolean' ? r.textShadow : DEFAULTS.textShadow,
+      autoHideInput: r.autoHideInput === true,
       fontSize: inRange(r.fontSize, 'fontSize'),
       spacing: inRange(r.spacing, 'spacing'),
     };

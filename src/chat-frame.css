@@ -45,16 +45,17 @@ html[data-yfc-layout='minimal'] yt-reaction-control-panel-overlay-view-model,
 html[data-yfc-layout='minimal'] [id^='reaction-control-panel'] {
   display: none !important;
 }
-/* Chat box: the message box fades in only while the pointer is over the chat, and stays while
+/* Auto-hide message box (setting, html.yfc-autohide; Minimal hides it anyway): fades in only while the pointer is over the chat, and stays while
    typing or while something inside it (emoji picker, Super Chat) has focus, and while the parent
    says our bar is hovered or the settings menu is open (html.yfc-peek). It collapses
    while hidden so the messages fill the panel. */
-html[data-yfc-layout='chatbox'] #panel-pages {
+html.yfc-autohide #panel-pages {
   max-height: 240px; /* above the tallest footer (signed-in input + donate/reactions) */
-  overflow: hidden;
   transition: opacity 0.2s ease, max-height 0.2s ease;
 }
-html[data-yfc-layout='chatbox']:not(:hover, .yfc-peek) #panel-pages:not(:focus-within) {
+/* Clip only while hidden: when shown, the reactions popup rises above the box. */
+html.yfc-autohide:not(:hover, .yfc-peek) #panel-pages:not(:focus-within) {
+  overflow: hidden;
   opacity: 0;
   max-height: 0;
   border-top-width: 0;

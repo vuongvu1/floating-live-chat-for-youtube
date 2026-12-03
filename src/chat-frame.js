@@ -6,7 +6,7 @@
   const ORIGIN = 'https://www.youtube.com';
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const FLOAT_ICON = 'M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 1.98 2 1.98h18c1.1 0 2-.88 2-1.98V5c0-1.1-.9-2-2-2zm0 16.01H3V4.98h18v14.03z';
-  let state = { available: false, floating: false, layout: 'full', textShadow: false, fontSize: 13, spacing: 4 };
+  let state = { available: false, floating: false, layout: 'full', textShadow: false, autoHideInput: false, fontSize: 13, spacing: 4 };
   let button = null;
 
   function makeButton() {
@@ -29,6 +29,7 @@
     const html = document.documentElement;
     html.classList.toggle('yfc-transparent', state.floating);
     html.classList.toggle('yfc-text-shadow', state.floating && state.textShadow);
+    html.classList.toggle('yfc-autohide', state.floating && state.autoHideInput);
     if (state.floating) {
       html.dataset.yfcLayout = state.layout;
       html.style.setProperty('--yfc-font-size', state.fontSize + 'px');
@@ -52,7 +53,7 @@
     if (e.data?.yfc === 'peek') { document.documentElement.classList.toggle('yfc-peek', e.data.on === true); return; }
     if (e.data?.yfc !== 'state') return;
     const d = e.data;
-    state = { available: d.available === true, floating: d.floating === true, layout: String(d.layout), textShadow: d.textShadow === true, fontSize: Number(d.fontSize) || 13, spacing: Number(d.spacing) || 0 };
+    state = { available: d.available === true, floating: d.floating === true, layout: String(d.layout), textShadow: d.textShadow === true, autoHideInput: d.autoHideInput === true, fontSize: Number(d.fontSize) || 13, spacing: Number(d.spacing) || 0 };
     render();
   });
 

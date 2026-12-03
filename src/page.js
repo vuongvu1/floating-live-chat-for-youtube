@@ -63,7 +63,7 @@
   // ---- messaging with the chat iframe ----
   function postChatState() {
     const w = chatWindow();
-    if (w) w.postMessage({ yfc: 'state', available: isFullscreenWithChat(), floating, layout: settings.layout, textShadow: settings.textShadow, fontSize: settings.fontSize, spacing: settings.spacing }, ORIGIN);
+    if (w) w.postMessage({ yfc: 'state', available: isFullscreenWithChat(), floating, layout: settings.layout, textShadow: settings.textShadow, autoHideInput: settings.autoHideInput, fontSize: settings.fontSize, spacing: settings.spacing }, ORIGIN);
   }
   // The chat frame can't see hover on our bar or the menu; tell it so its message box shows too.
   function postPeek() {
@@ -201,6 +201,10 @@
     shadow.checked = settings.textShadow;
     shadow.addEventListener('change', () => { settings.textShadow = shadow.checked; postChatState(); S.saveSettings({ textShadow: shadow.checked }); });
 
+    const autoHide = el('input', { type: 'checkbox', id: 'yfc-autohide' });
+    autoHide.checked = settings.autoHideInput;
+    autoHide.addEventListener('change', () => { settings.autoHideInput = autoHide.checked; postChatState(); S.saveSettings({ autoHideInput: autoHide.checked }); });
+
     const chips = S.LAYOUTS.map((name, i) => {
       const chip = el('button', { type: 'button', class: 'yfc-chip', title: LAYOUT_TIPS[i], 'aria-pressed': String(name === settings.layout) }, [LAYOUT_NAMES[i]]);
       chip.addEventListener('click', () => {
@@ -242,6 +246,7 @@
       el('li', { class: 'yfc-row', title: 'Size of chat message text' }, stepper('fontSize', 'Font size')),
       el('li', { class: 'yfc-row', title: 'Space around each chat message: above, below and from the chat edges' }, stepper('spacing', 'Spacing')),
       el('li', { class: 'yfc-row yfc-check', title: 'Outline chat text so it stays readable over bright video' }, [el('label', { for: 'yfc-shadow' }, ['Text shadow']), shadow]),
+      el('li', { class: 'yfc-row yfc-check', title: 'Hide the message box until the mouse is over the chat (Chat box and Full layouts)' }, [el('label', { for: 'yfc-autohide' }, ['Auto-hide message box']), autoHide]),
     ]);
     const r = currentRect();
     menu.style.top = r.y + HEADER_H + 'px';
