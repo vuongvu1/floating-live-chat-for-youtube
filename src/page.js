@@ -65,6 +65,10 @@
     const w = chatWindow();
     if (w) w.postMessage({ yfc: 'state', available: isFullscreenWithChat(), floating, layout: settings.layout, textShadow: settings.textShadow, fontSize: settings.fontSize, spacing: settings.spacing }, ORIGIN);
   }
+  // The chat frame can't see hover on our bar or the menu; tell it so its message box shows too.
+  function postPeek() {
+    chatWindow()?.postMessage({ yfc: 'peek', on: !!(menu || bar?.matches(':hover')) }, ORIGIN);
+  }
   window.addEventListener('message', (e) => {
     if (e.origin !== ORIGIN || !e.source || e.source !== chatWindow()) return;
     const type = e.data?.yfc;
@@ -142,6 +146,8 @@
     for (const edge of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) frame.append(el('div', { class: 'yfc-handle', 'data-edge': edge }));
     dockBtn.addEventListener('click', dock);
     gearBtn.addEventListener('click', (e) => { e.stopPropagation(); menu ? closeMenu() : openMenu(); });
+    bar.addEventListener('pointerenter', postPeek);
+    bar.addEventListener('pointerleave', postPeek);
     bar.addEventListener('pointerdown', (e) => { if (!e.target.closest('.yfc-btn')) startGesture(e, 'move'); });
     frame.addEventListener('pointerdown', (e) => { const h = e.target.closest('.yfc-handle'); if (h) startGesture(e, h.dataset.edge); });
     // Appended next to the chat so it is always inside the fullscreen element.
@@ -242,6 +248,7 @@
     menu.style.right = Math.max(0, window.innerWidth - (r.x + r.w)) + 'px';
     frame.parentElement.append(menu);
     bar.querySelector('.yfc-gear-btn').setAttribute('aria-expanded', 'true');
+    postPeek();
     slider.focus();
   }
   function closeMenu() {
@@ -249,6 +256,7 @@
     menu.remove();
     menu = null;
     bar?.querySelector('.yfc-gear-btn').setAttribute('aria-expanded', 'false');
+    postPeek();
   }
   document.addEventListener('pointerdown', (e) => { if (menu && !menu.contains(e.target) && !e.target.closest('.yfc-gear-btn')) closeMenu(); }, true);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); }, true);

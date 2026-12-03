@@ -35,6 +35,7 @@
       html.style.setProperty('--yfc-spacing', state.spacing + 'px');
     } else {
       delete html.dataset.yfcLayout;
+      html.classList.remove('yfc-peek'); // docking via the bar's own button leaves no pointerleave
     }
     const header = document.querySelector('yt-live-chat-header-renderer');
     const want = state.available && !state.floating && header;
@@ -47,7 +48,9 @@
   }
 
   window.addEventListener('message', (e) => {
-    if (e.source !== window.parent || e.origin !== ORIGIN || e.data?.yfc !== 'state') return;
+    if (e.source !== window.parent || e.origin !== ORIGIN) return;
+    if (e.data?.yfc === 'peek') { document.documentElement.classList.toggle('yfc-peek', e.data.on === true); return; }
+    if (e.data?.yfc !== 'state') return;
     const d = e.data;
     state = { available: d.available === true, floating: d.floating === true, layout: String(d.layout), textShadow: d.textShadow === true, fontSize: Number(d.fontSize) || 13, spacing: Number(d.spacing) || 0 };
     render();
