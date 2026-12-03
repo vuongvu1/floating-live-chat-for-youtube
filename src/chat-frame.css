@@ -47,10 +47,18 @@ html[data-yfc-layout='minimal'] [id^='reaction-control-panel'] {
 }
 /* Chat box: the message box fades in only while the pointer is over the chat, and stays while
    typing or while something inside it (emoji picker, Super Chat) has focus, and while the parent
-   says our bar is hovered or the settings menu is open (html.yfc-peek). It keeps its space,
-   so the newest messages never jump or get covered. */
-html[data-yfc-layout='chatbox'] #panel-pages { transition: opacity 0.2s ease; }
-html[data-yfc-layout='chatbox']:not(:hover, .yfc-peek) #panel-pages:not(:focus-within) { opacity: 0; }
+   says our bar is hovered or the settings menu is open (html.yfc-peek). It collapses
+   while hidden so the messages fill the panel. */
+html[data-yfc-layout='chatbox'] #panel-pages {
+  max-height: 240px; /* above the tallest footer (signed-in input + donate/reactions) */
+  overflow: hidden;
+  transition: opacity 0.2s ease, max-height 0.2s ease;
+}
+html[data-yfc-layout='chatbox']:not(:hover, .yfc-peek) #panel-pages:not(:focus-within) {
+  opacity: 0;
+  max-height: 0;
+  border-top-width: 0;
+}
 
 /* Font size and spacing steppers (vars set by chat-frame.js while floating), all layouts. */
 html[data-yfc-layout] yt-live-chat-item-list-renderer #items yt-live-chat-text-message-renderer {
