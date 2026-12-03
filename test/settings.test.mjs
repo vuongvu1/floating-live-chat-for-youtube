@@ -51,12 +51,12 @@ test('wasFloating only accepts true booleans', () => {
 
 test('fontSize and spacing are rounded, clamped to their ranges, and default otherwise', () => {
   assert.equal(S.DEFAULTS.fontSize, 13);
-  assert.equal(S.DEFAULTS.spacing, 2);
+  assert.equal(S.DEFAULTS.spacing, 4);
   assert.equal(N({ fontSize: 15.6 }).fontSize, 16);
   assert.equal(N({ fontSize: 2 }).fontSize, S.RANGES.fontSize.min);
   assert.equal(N({ fontSize: 99 }).fontSize, S.RANGES.fontSize.max);
   assert.equal(N({ fontSize: '14' }).fontSize, 13);
   assert.equal(N({ spacing: -3 }).spacing, 0);
   assert.equal(N({ spacing: 40 }).spacing, S.RANGES.spacing.max);
-  assert.equal(N({ spacing: NaN }).spacing, 2);
+  assert.equal(N({ spacing: NaN }).spacing, 4);
 });

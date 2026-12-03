@@ -96,6 +96,16 @@ html.yfc-floating #chatframe {
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
+/* Hidden until the pointer is over the chat (the iframe element itself gets :hover), and kept
+   while the menu is open, a drag/resize runs, or a bar button has keyboard focus (not mouse focus, which would pin it). */
+#yfc-bar {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+html:has(#chat-container:hover, #yfc-frame:hover, #yfc-bar:hover, #yfc-menu, #yfc-shield) #yfc-bar,
+#yfc-bar:has(:focus-visible) {
+  opacity: 1;
+}
 #yfc-bar .yfc-grip {
   flex: 1;
   height: 4px;

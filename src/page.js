@@ -234,7 +234,7 @@
       el('li', { class: 'yfc-row', title: 'How much of the video shows through the chat background. 0% = solid, 100% = fully see-through' }, [el('label', { for: 'yfc-opacity' }, ['Background transparency']), slider, readout]),
       el('li', { class: 'yfc-row', title: 'Which parts of YouTube chat to show while floating' }, [el('span', { class: 'yfc-label', id: 'yfc-layout-label' }, ['Chat layout']), el('div', { class: 'yfc-chips', role: 'group', 'aria-labelledby': 'yfc-layout-label' }, chips)]),
       el('li', { class: 'yfc-row', title: 'Size of chat message text' }, stepper('fontSize', 'Font size')),
-      el('li', { class: 'yfc-row', title: 'Space above and below each chat message' }, stepper('spacing', 'Spacing')),
+      el('li', { class: 'yfc-row', title: 'Space around each chat message: above, below and from the chat edges' }, stepper('spacing', 'Spacing')),
       el('li', { class: 'yfc-row yfc-check', title: 'Outline chat text so it stays readable over bright video' }, [el('label', { for: 'yfc-shadow' }, ['Text shadow']), shadow]),
     ]);
     const r = currentRect();

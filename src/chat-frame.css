@@ -47,7 +47,7 @@ html[data-yfc-layout='minimal'] [id^='reaction-control-panel'] {
 }
 /* Font size and spacing steppers (vars set by chat-frame.js while floating), all layouts. */
 html[data-yfc-layout] yt-live-chat-item-list-renderer #items yt-live-chat-text-message-renderer {
-  padding: var(--yfc-spacing, 4px) 12px !important;
+  padding: var(--yfc-spacing, 4px) !important; /* top, sides and bottom */
 }
 html[data-yfc-layout] yt-live-chat-item-list-renderer #items :is(#author-name, #message, #timestamp) {
   font-size: var(--yfc-font-size, 13px) !important;
