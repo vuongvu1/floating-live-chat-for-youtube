@@ -1,13 +1,10 @@
-/* Only active while html.yfc-floating is set (fullscreen + chat open + user floated it). */
+/* Only active while html.yfc-floating is set (fullscreen + chat open + user floated it).
+   One dark style regardless of YouTube's theme: it sits over video, and the chat frame is
+   switched to dark while floating to match. */
 html.yfc-floating {
   --yfc-tint: 15, 15, 15;
   --yfc-fg: #f1f1f1;
   --yfc-hover: rgba(255, 255, 255, 0.12);
-}
-html.yfc-floating.yfc-light {
-  --yfc-tint: 255, 255, 255;
-  --yfc-fg: #0f0f0f;
-  --yfc-hover: rgba(0, 0, 0, 0.08);
 }
 
 /* Collapse the side panel so the player takes the full width. YouTube gives this
@@ -159,6 +156,7 @@ html:has(#chat-container:hover, #yfc-frame:hover, #yfc-bar:hover, #yfc-menu, #yf
   border-radius: 12px;
   background: rgb(var(--yfc-tint));
   color: var(--yfc-fg);
+  color-scheme: dark; /* native slider/checkbox match, even on Light YouTube */
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
   font: 14px/1.4 Roboto, Arial, sans-serif;
 }

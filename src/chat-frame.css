@@ -75,6 +75,3 @@ html:is([data-yfc-layout='minimal'], [data-yfc-layout='chatbox']) #contents > #s
 html.yfc-text-shadow yt-live-chat-item-list-renderer #items {
   text-shadow: 0 0 2px #000, 0 1px 3px #000;
 }
-html.yfc-text-shadow:not([dark]) yt-live-chat-item-list-renderer #items {
-  text-shadow: 0 0 2px #fff, 0 1px 3px #fff;
-}

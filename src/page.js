@@ -112,7 +112,6 @@
     applyOpacity(settings.opacity);
     applyLayout();
     root.classList.add('yfc-floating');
-    root.classList.toggle('yfc-light', !root.hasAttribute('dark'));
     window.dispatchEvent(new Event('resize')); // let the player re-measure its now-wider box
     postChatState();
     if (!settings.wasFloating) { settings.wasFloating = true; S.saveSettings({ wasFloating: true }); }
@@ -126,7 +125,7 @@
     frame?.remove();
     bar?.remove();
     frame = bar = null;
-    root.classList.remove('yfc-floating', 'yfc-light', 'yfc-full');
+    root.classList.remove('yfc-floating', 'yfc-full');
     window.dispatchEvent(new Event('resize'));
     postChatState();
   }

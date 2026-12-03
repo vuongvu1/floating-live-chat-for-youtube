@@ -25,7 +25,25 @@
     return b;
   }
 
+  // Floating is always dark (matches our bar/glass). YouTube's newer chat components only get
+  // dark colours from the dark stylesheet, so on Light YouTube the frame reloads with
+  // dark_theme=1 while floating (marked yfc_dark) and reloads without it once docked.
+  function syncTheme() {
+    const url = new URL(location.href);
+    const forced = url.searchParams.has('yfc_dark');
+    if (state.floating && !forced && !document.documentElement.hasAttribute('dark')) {
+      url.searchParams.set('dark_theme', '1');
+      url.searchParams.set('yfc_dark', '1');
+    } else if (!state.floating && forced) {
+      url.searchParams.delete('dark_theme');
+      url.searchParams.delete('yfc_dark');
+    } else return false;
+    location.replace(url.href);
+    return true;
+  }
+
   function render() {
+    if (syncTheme()) return;
     const html = document.documentElement;
     html.classList.toggle('yfc-transparent', state.floating);
     html.classList.toggle('yfc-text-shadow', state.floating && state.textShadow);
