@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Floating Live Chat for YouTube",
   "description": "Float YouTube live chat over fullscreen video. Move it, resize it, and make its background glass-transparent.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "permissions": ["storage"],
   "icons": {
     "16": "icons/icon-16.png",
