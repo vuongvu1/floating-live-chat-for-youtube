@@ -30,12 +30,11 @@ Floating Live Chat keeps YouTube's real chat and lifts it on top of the video, s
 
 No account, no tracking, no data leaves your browser.
 
-## Screenshots to capture (1280×800)
-1. Fullscreen live stream, chat floating bottom-right at 0% transparency
-2. Same at ~60% transparency showing the glass blur over the video
-3. Gear menu open with the transparency slider and layout chips
-4. Docked chat with the "Float chat over video" button highlighted in the chat header
-5. Chat resized tall and narrow on the left edge, to show free placement
+## Screenshots (1280×800, in `store/screenshots/`, upload in this order)
+1. `1-floating.png`: chat floating over the fullscreen stream, glass background, bar shown on hover
+2. `2-minimal-transparent.png`: Minimal layout, fully transparent, messages only
+3. `3-settings.png`: gear menu open (transparency, layouts, font size, spacing, shadow, auto-hide)
+4. `4-docked.png`: docked chat with the "Float chat over video" button highlighted
 
 ## Support / homepage
 (add repository or support URL before submitting)
