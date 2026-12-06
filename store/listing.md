@@ -9,7 +9,7 @@ Floating Live Chat for YouTube
 Watch YouTube live streams fullscreen with chat floating on top: move it, resize it, and give it a see-through glass background.
 
 ## Category
-Chrome Web Store: Social & Communication (alternative: Entertainment)
+Chrome Web Store: Lifestyle → Entertainment
 AMO: Social & Communication
 
 ## Full description
@@ -37,4 +37,6 @@ No account, no tracking, no data leaves your browser.
 4. `4-docked.png`: docked chat with the "Float chat over video" button highlighted
 
 ## Support / homepage
-(add repository or support URL before submitting)
+Homepage: https://github.com/vuongvu1/floating-live-chat-for-youtube
+Support: https://github.com/vuongvu1/floating-live-chat-for-youtube/issues
+Privacy policy: https://github.com/vuongvu1/floating-live-chat-for-youtube/blob/main/store/privacy.md
