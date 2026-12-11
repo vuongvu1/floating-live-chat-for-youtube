@@ -31,10 +31,16 @@ Floating Live Chat keeps YouTube's real chat and lifts it on top of the video, s
 No account, no tracking, no data leaves your browser.
 
 ## Screenshots (1280×800, in `store/screenshots/`, upload in this order)
-1. `1-floating.png`: chat floating over the fullscreen stream, glass background, bar shown on hover
-2. `2-minimal-transparent.png`: Minimal layout, fully transparent, messages only
-3. `3-settings.png`: gear menu open (transparency, layouts, font size, spacing, shadow, auto-hide)
-4. `4-docked.png`: docked chat with the "Float chat over video" button highlighted
+Chatter names and avatars are blurred; each shot credits its stream in a corner.
+Chat is placed beside the streamer's facecam/avatar, never over it.
+1. `1-floating.png`: Phê Game (Hollow Knight: Silksong), chat floating with glass background above the facecam, bar shown on hover
+2. `2-minimal-transparent.png`: Sứa Có Não (VTuber), Minimal layout, fully transparent, text shadow, 15px font
+3. `3-settings.png`: Chang Doran (Just Chatting), gear menu open, chat sized over the stream's own chat box
+4. `4-docked.png`: Sứa Có Não, docked chat with the "Float chat over video" button highlighted
+
+## Promo tiles (Chrome Web Store, in `store/`)
+- Small promo tile 440×280: `promo-small-440x280.png`
+- Marquee promo tile 1400×560: `promo-marquee-1400x560.png`
 
 ## Support / homepage
 Homepage: https://github.com/vuongvu1/floating-live-chat-for-youtube
