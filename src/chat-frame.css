@@ -71,7 +71,8 @@ html[data-yfc-layout] yt-live-chat-item-list-renderer #items :is(#author-name, #
 }
 html:is([data-yfc-layout='minimal'], [data-yfc-layout='chatbox']) #contents > #separator { display: none !important; }
 
-/* Text shadow for reading over bright video at low opacity. */
-html.yfc-text-shadow yt-live-chat-item-list-renderer #items {
+/* Text shadow for reading over bright video at low opacity. Plain messages only: Super Chats,
+   stickers and membership items have their own solid background and look blurry with it. */
+html.yfc-text-shadow yt-live-chat-item-list-renderer #items yt-live-chat-text-message-renderer {
   text-shadow: 0 0 2px #000, 0 1px 3px #000;
 }
